@@ -1,0 +1,27 @@
+# Render Blueprint: Backend Spring Boot (Docker, gói Free)
+services:
+  - type: web
+    name: qldg-backend
+    runtime: docker
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /api/auth/campuses
+    envVars:
+      # Lấy từ TiDB Cloud > Cluster > Connect (nhập tay trên Render Dashboard)
+      - key: DB_HOST
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_NAME
+        value: qldg
+      - key: DB_SSL_MODE
+        value: VERIFY_IDENTITY
+      - key: TOKEN_SECRET
+        generateValue: true
+      - key: DEV_FAKE_TOKEN
+        value: "true"

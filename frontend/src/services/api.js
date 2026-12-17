@@ -1,6 +1,7 @@
 import * as mock from '../mock-data/mock.js'
 
-const API_BASE = '/api'
+// Production (Vercel): đặt VITE_API_BASE_URL = URL backend Render. Để trống khi dev (Vite proxy /api).
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '') + '/api'
 
 function getAuthHeader() {
   const token = localStorage.getItem('qldg_token') || '1:1:TBDT'
